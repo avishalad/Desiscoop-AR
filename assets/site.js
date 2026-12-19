@@ -37,6 +37,14 @@
     const h = [...t.querySelectorAll('thead th')].map(x => x.textContent);
     for (const tr of t.querySelectorAll('tbody tr')) [...tr.cells].forEach((c, i) => c.dataset.l = h[i] || '');
   }
+  // Phone menu
+  const mb = document.querySelector('.menu'), mn = document.getElementById('mainnav');
+  if (mb && mn) {
+    const set = o => { mb.setAttribute('aria-expanded', String(o)); mn.classList.toggle('open', o); };
+    mb.addEventListener('click', () => set(mb.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') set(false); });
+    document.addEventListener('click', ev => { if (!ev.target.closest('header.nav')) set(false); });
+  }
   // ---------- motion ----------
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const io = 'IntersectionObserver' in window;
